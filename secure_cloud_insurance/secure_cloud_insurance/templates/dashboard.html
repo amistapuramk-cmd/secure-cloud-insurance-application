@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>My Policies</h2>
+  {% if policies %}
+  <table><tr><th>#</th><th>Plan</th><th>Coverage</th><th>Annual Premium</th><th>Valid Until</th><th>Status</th></tr>
+  {% for p in policies %}
+  <tr><td>{{ p.id }}</td><td>{{ p.plan_label }}</td><td>{{ '{:,.2f}'.format(p.coverage) }}</td>
+      <td>{{ '{:,.2f}'.format(p.premium) }}</td><td>{{ p.end_date.strftime('%Y-%m-%d') }}</td>
+      <td><span class="badge {{ p.status }}">{{ p.status }}</span></td></tr>
+  {% endfor %}</table>
+  {% else %}<p class="muted">No policies yet.</p>{% endif %}
+  <a class="btn" href="{{ url_for('new_policy') }}">Buy a policy</a>
+</div>
+<div class="card">
+  <h2>My Claims</h2>
+  {% if claims %}
+  <table><tr><th>#</th><th>Policy</th><th>Amount</th><th>Filed</th><th>Status</th><th></th></tr>
+  {% for c in claims %}
+  <tr><td>{{ c.id }}</td><td>{{ c.policy_id }}</td><td>{{ '{:,.2f}'.format(c.amount) }}</td>
+      <td>{{ c.created_at.strftime('%Y-%m-%d') }}</td><td><span class="badge {{ c.status }}">{{ c.status }}</span></td>
+      <td><a href="{{ url_for('view_claim', claim_id=c.id) }}">View</a></td></tr>
+  {% endfor %}</table>
+  {% else %}<p class="muted">No claims filed.</p>{% endif %}
+  <a class="btn" href="{{ url_for('new_claim') }}">File a claim</a>
+</div>
+{% endblock %}

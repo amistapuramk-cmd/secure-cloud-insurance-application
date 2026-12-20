@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width:520px;margin:auto">
+  <h1>Buy a policy</h1>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Plan</label>
+    <select name="plan" required>
+      {% for key, (label, rate) in plans.items() %}<option value="{{ key }}">{{ label }} ({{ rate }} per 1,000)</option>{% endfor %}
+    </select>
+    <label>Coverage amount</label>
+    <input type="number" name="coverage" min="10000" max="10000000" step="1000" value="100000" required>
+    <p class="muted">Annual premium = coverage ÷ 1,000 × plan rate.</p>
+    <button class="btn" type="submit">Purchase</button>
+  </form>
+</div>
+{% endblock %}

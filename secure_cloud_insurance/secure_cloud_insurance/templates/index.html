@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Insurance you can trust, secured in the cloud</h1>
+  <p class="muted">Buy policies, file claims and upload supporting documents. All documents are encrypted at rest and every action is audited.</p>
+  <a class="btn" href="{{ url_for('register') }}">Get started</a>
+</div>
+<div class="grid">
+  {% for key, (label, rate) in plans.items() %}
+  <div class="card"><h2>{{ label }}</h2><p class="muted">From {{ rate }} per 1,000 of cover / year</p></div>
+  {% endfor %}
+</div>
+{% endblock %}

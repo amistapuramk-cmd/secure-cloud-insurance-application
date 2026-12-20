@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width:460px;margin:auto">
+  <h1>Create account</h1>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Full name</label><input name="name" required maxlength="100">
+    <label>Email</label><input type="email" name="email" required>
+    <label>Password</label><input type="password" name="password" required minlength="10">
+    <p class="muted">At least 10 characters, mixing letters with numbers or symbols.</p>
+    <button class="btn" type="submit">Register</button>
+  </form>
+</div>
+{% endblock %}

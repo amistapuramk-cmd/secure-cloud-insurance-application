@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid">
+  <div class="card"><h2>{{ stats.users }}</h2><span class="muted">Customers</span></div>
+  <div class="card"><h2>{{ stats.policies }}</h2><span class="muted">Policies</span></div>
+  <div class="card"><h2>{{ stats.pending }}</h2><span class="muted">Pending claims</span></div>
+</div>
+<div class="card">
+  <h2>Claims</h2>
+  <table><tr><th>#</th><th>Customer</th><th>Amount</th><th>Status</th><th>Review</th></tr>
+  {% for c in claims %}
+  <tr><td><a href="{{ url_for('view_claim', claim_id=c.id) }}">{{ c.id }}</a></td><td>{{ c.claimant.name }}</td>
+      <td>{{ '{:,.2f}'.format(c.amount) }}</td><td><span class="badge {{ c.status }}">{{ c.status }}</span></td>
+      <td>{% if c.status == 'pending' %}
+        <form method="post" action="{{ url_for('decide_claim', claim_id=c.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input name="note" placeholder="Note (optional)" maxlength="1000">
+          <button class="btn ok" name="decision" value="approved">Approve</button>
+          <button class="btn bad" name="decision" value="rejected">Reject</button>
+        </form>{% else %}—{% endif %}</td></tr>
+  {% else %}<tr><td colspan="5" class="muted">No claims.</td></tr>{% endfor %}
+  </table>
+</div>
+<div class="card">
+  <h2>Recent audit log</h2>
+  <table><tr><th>Time (UTC)</th><th>User</th><th>Action</th><th>IP</th></tr>
+  {% for l in logs %}<tr><td>{{ l.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td><td>{{ l.user_id or '-' }}</td><td>{{ l.action }}</td><td>{{ l.ip }}</td></tr>{% endfor %}
+  </table>
+</div>
+{% endblock %}

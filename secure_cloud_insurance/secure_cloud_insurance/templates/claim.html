@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Claim #{{ claim.id }} <span class="badge {{ claim.status }}">{{ claim.status }}</span></h1>
+  <p><b>Claimant:</b> {{ claim.claimant.name }}<br>
+     <b>Policy:</b> #{{ claim.policy_id }} ({{ claim.policy.plan_label }})<br>
+     <b>Amount:</b> {{ '{:,.2f}'.format(claim.amount) }}<br>
+     <b>Filed:</b> {{ claim.created_at.strftime('%Y-%m-%d %H:%M') }} UTC</p>
+  <h2>Description</h2><p>{{ claim.description }}</p>
+  {% if claim.admin_note %}<h2>Reviewer note</h2><p>{{ claim.admin_note }}</p>{% endif %}
+  {% if claim.stored_name %}<a class="btn" href="{{ url_for('claim_document', claim_id=claim.id) }}">Download {{ claim.original_name }}</a>{% endif %}
+</div>
+{% endblock %}
